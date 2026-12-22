@@ -13,7 +13,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <AdminNav unread={unread} />
         <div className="account">
           <a href="/tr" target="_blank">Siteyi aç</a>
-          <a href="/yonetim/hesap">{user.username}</a>
+          <a href="/yonetim/hesap">Hesabım</a>
           <form action={logout}><button className="link">Çıkış yap</button></form>
         </div>
       </aside>
