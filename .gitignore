@@ -1,0 +1,11 @@
+node_modules
+.next
+.data
+.env*
+!.env.example
+public/uploads
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+# Kişisel çalışma notları
+PLAN.md
