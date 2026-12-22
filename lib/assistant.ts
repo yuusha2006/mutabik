@@ -2,6 +2,7 @@ import "server-only";
 import { GoogleGenAI } from "@google/genai";
 import { headers } from "next/headers";
 import { getServices, t } from "./content";
+import { firstAnswer } from "./first-answer";
 import type { Lang } from "./i18n";
 
 export type Turn = { role: "user" | "assistant"; content: string };
@@ -36,14 +37,13 @@ function asText(turns: Turn[]) {
   return `<earlier_conversation>\n${earlier}\n</earlier_conversation>\n\nThe visitor's new message:\n${last}`;
 }
 
-// Ücretsiz modeller sık sık yoğun oluyor (503) veya kotası doluyor (429). Sırayla denenir.
-const MODELS = ["gemini-helium", "gemini-3.5-flash-lite", "gemini-4-hydrogen"];
+// Ücretsiz modeller sık sık yoğun oluyor (503), gecikiyor veya kotası doluyor (429). İlk sıradaki en az yoğun olanı.
+const MODELS = ["gemini-3.5-flash-lite", "gemini-helium", "gemini-4-hydrogen"];
 
 export async function chat(turns: Turn[], lang: Lang): Promise<string> {
   const features = (await getServices()).map((x) => `- ${t(x, "title", lang)}: ${t(x, "summary", lang)}`).join("\n");
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-  let failure: unknown;
-  for (const model of MODELS) {
+  const ask = async (model: string) => {
     try {
       const reply = await ai.interactions.create({
         model,
@@ -52,17 +52,19 @@ export async function chat(turns: Turn[], lang: Lang): Promise<string> {
         // Sınır düşünme payını da kapsar.
         generation_config: { thinking_level: "low", max_output_tokens: 4000 },
         store: false,
-      }, { timeout_ms: 18_000, retries: { strategy: "none" } });
+      }, { timeout_ms: 30_000, retries: { strategy: "none" } });
       const text = reply.output_text?.trim();
       if (reply.status !== "completed" || !text) throw new Error(`Yanıt kullanılamadı: ${reply.status}`);
       return text;
     } catch (error) {
-      failure = error;
       const { name = "", status } = error as { name?: string; status?: number };
       console.warn("Gemini modeli yanıt vermedi:", model, name, status ?? "");
-      // İstek veya anahtar hatalıysa başka model de aynı yanıtı verir.
-      if (status === 400 || status === 401 || status === 403) break;
+      throw error;
     }
-  }
-  throw failure;
+  };
+  return firstAnswer(MODELS, ask, {
+    patience: 6_000,
+    // İstek veya anahtar hatalıysa başka model de aynı yanıtı verir.
+    isFinal: (error) => [400, 401, 403].includes((error as { status?: number }).status ?? 0),
+  });
 }
