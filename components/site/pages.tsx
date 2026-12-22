@@ -16,11 +16,12 @@ function Prose({ html }: { html: string }) {
   return <div className="prose" dangerouslySetInnerHTML={{ __html: safe }} />;
 }
 
+// Panelde YouTube bağlantısı yoksa sitedeki tanıtım videosu oynar.
 function Video({ url, title, lang }: { url: string; title: string; lang: Lang }) {
   const id = youtubeId(url);
   return id
     ? <iframe className="video" src={`https://www.youtube-nocookie.com/embed/${id}`} title={title} loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
-    : <div className="video"><p>{ui[lang].videoSoon}</p></div>;
+    : <video className="video" src={`/video/tanitim-${lang}.mp4`} poster={`/video/tanitim-${lang}.webp`} aria-label={title} controls playsInline preload="none" />;
 }
 
 function Info({ s, lang }: { s: Row; lang: Lang }) {
@@ -56,10 +57,11 @@ async function Inner({ lang, page: key, children }: P & { page: PageKey; childre
 }
 
 export async function HomePage({ lang }: P) {
-  const [home, about, features, gallery, s, services, photos, demo] = await Promise.all([
-    getPage("home"), getPage("about"), getPage("features"), getPage("gallery"), getSettings(), getServices(), getGallery(), getDemo()]);
+  const [home, about, features, gallery, contact, s, services, photos, demo] = await Promise.all([
+    getPage("home"), getPage("about"), getPage("features"), getPage("gallery"), getPage("contact"), getSettings(), getServices(), getGallery(), getDemo()]);
   const u = ui[lang];
   const body = t(home, "body", lang);
+  const aboutStart = t(about, "body", lang).match(/<p>[\s\S]*?<\/p>/)?.[0] ?? "";
   return (
     <Shell lang={lang} current="home">
       <section className="hero wrap">
@@ -80,16 +82,16 @@ export async function HomePage({ lang }: P) {
       </div></section>
       <section className="block"><div className="wrap split">
         <Photo src={about?.image} alt={t(about, "title", lang)} />
-        <div><h2>{t(about, "title", lang)}</h2><p className="lead">{t(about, "intro", lang)}</p><a className="more" href={href(lang, "about")}>{u.aboutMore}</a></div>
+        <div><h2>{u.about}</h2><p className="lead">{t(about, "intro", lang)}</p><Prose html={aboutStart} /><a className="more" href={href(lang, "about")}>{u.aboutMore}</a></div>
       </div></section>
       <section className="block tint"><div className="wrap"><h2>{u.video}</h2><Video url={s.video_url} title={u.video} lang={lang} /></div></section>
       <section className="block"><div className="wrap">
-        <h2>{t(gallery, "title", lang)}</h2>
+        <h2>{t(gallery, "nav", lang)}</h2>
         <div className="strip">{photos.filter((x) => x.kind === "photo").slice(0, 5).map((x) => <Photo key={x.id} src={x.image} alt={t(x, "title", lang)} />)}</div>
         <a className="more" href={href(lang, "gallery")}>{u.allPhotos}</a>
       </div></section>
       <section className="block contact-band"><div className="wrap split">
-        <div><h2>{t(s, "slogan", lang)}</h2><p style={{ marginTop: "1.5rem" }}><a className="button" href={href(lang, "contact")}>{u.write}</a></p></div>
+        <div><h2>{t(contact, "nav", lang)}</h2><p className="lead">{t(contact, "intro", lang)}</p><p style={{ marginTop: "1.5rem" }}><a className="button" href={href(lang, "contact")}>{u.write}</a></p></div>
         <Info s={s} lang={lang} />
       </div></section>
     </Shell>

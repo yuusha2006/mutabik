@@ -112,7 +112,7 @@ export const settingFields: { key: string; label: string; help?: string }[] = [
   { key: "phone", label: "Telefon" },
   { key: "email", label: "E-posta" },
   { key: "map_query", label: "Haritada aranacak yer", help: "Google Maps'te aradığınız gibi yazın." },
-  { key: "video_url", label: "Tanıtım videosu", help: "YouTube bağlantısı. Anasayfada gösterilir." },
+  { key: "video_url", label: "Tanıtım videosu", help: "YouTube bağlantısı. Boş bırakırsanız sitedeki hazır tanıtım videosu gösterilir." },
 ];
 
 export function slugify(text: string) {

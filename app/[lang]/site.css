@@ -59,7 +59,8 @@
 
 /* Anasayfa bölümleri */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-.split .lead { margin-top: 1.25rem; }
+.split .lead, .split .prose { margin-top: 1.25rem; }
+.contact-band .lead { color: var(--ink); }
 .tint { background: var(--green-soft); }
 .rows { list-style: none; margin: 2.5rem 0 0; padding: 0; }
 .rows li { display: grid; grid-template-columns: 5fr 7fr; gap: 1rem 3rem; padding-block: 1.6rem; border-top: 1px solid #a9c6b7; align-items: baseline; }

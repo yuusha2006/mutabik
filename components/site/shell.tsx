@@ -7,7 +7,7 @@ export async function pageMetadata(lang: Lang, key: PageKey): Promise<Metadata> 
   const page = await getPage(key);
   const title = t(page, "title", lang);
   return {
-    title: key === "home" ? { absolute: `${(await getSettings()).name}: ${title}` } : title,
+    title: key === "home" ? { absolute: `${(await getSettings()).name}: ${ui[lang].kind}` } : title,
     description: t(page, "intro", lang),
     alternates: { languages: { tr: href("tr", key), en: href("en", key) } },
   };
@@ -23,7 +23,7 @@ export async function Shell({ lang, current, alt, children }: { lang: Lang; curr
       <main id="icerik">{children}</main>
       <footer className="foot">
         <div className="wrap">
-          <strong>{t(s, "slogan", lang)}</strong>
+          <div><strong>{t(s, "slogan", lang)}</strong><p>{s.name}: {ui[lang].kind}</p></div>
           <ul>{links.map((l) => <li key={l.key}><a href={l.url}>{l.label}</a></li>)}</ul>
           <p>{s.phone}<br /><a href={`mailto:${s.email}`}>{s.email}</a></p>
           <small>{ui[lang].project}</small>
