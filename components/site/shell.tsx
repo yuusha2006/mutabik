@@ -26,6 +26,7 @@ export async function Shell({ lang, current, alt, children }: { lang: Lang; curr
           <div><strong>{t(s, "slogan", lang)}</strong><p>{s.name}: {ui[lang].kind}</p></div>
           <ul>{links.map((l) => <li key={l.key}><a href={l.url}>{l.label}</a></li>)}</ul>
           <p>{s.phone}<br /><a href={`mailto:${s.email}`}>{s.email}</a></p>
+          <p className="wordmark" aria-hidden="true">{s.name}</p>
           <small>{ui[lang].project}</small>
         </div>
       </footer>

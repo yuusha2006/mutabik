@@ -23,7 +23,7 @@ export const keyFromSlug = (lang: Lang, slug: string) => pageKeys.find((k) => k 
 export const ui = {
   tr: {
     skip: "İçeriğe geç", menu: "Menü", close: "Kapat", language: "Dil",
-    readMore: "Devamını oku", allFeatures: "Tüm özellikleri gör", allPhotos: "Galeriye git", allArticles: "Makalelere dön",
+    readMore: "Devamını oku", enlarge: "Büyüt", previous: "Önceki", next: "Sonraki", allFeatures: "Tüm özellikleri gör", allPhotos: "Galeriye git", allArticles: "Makalelere dön",
     aboutMore: "Mutabık'ı tanıyın", write: "Bize yazın", see: "Özellikleri incele",
     conversation: "Toplantıda konuşulan", agreed: "Mutabık kalınan", demoHint: "Bir maddeye dokunun, hangi cümleden çıktığını görün.",
     scenarios: "Kullanım senaryoları", features: "Özellikler", video: "Tanıtım videosu", about: "Hakkımızda", kind: "İş ve toplantı asistanı",
@@ -45,7 +45,7 @@ export const ui = {
   },
   en: {
     skip: "Skip to content", menu: "Menu", close: "Close", language: "Language",
-    readMore: "Read more", allFeatures: "See all features", allPhotos: "Open the gallery", allArticles: "Back to articles",
+    readMore: "Read more", enlarge: "Enlarge", previous: "Previous", next: "Next", allFeatures: "See all features", allPhotos: "Open the gallery", allArticles: "Back to articles",
     aboutMore: "Get to know Mutabık", write: "Write to us", see: "Explore features",
     conversation: "Said in the meeting", agreed: "Agreed", demoHint: "Tap an item to see the sentence it came from.",
     scenarios: "Use cases", features: "Features", video: "Introduction video", about: "About us", kind: "Work and meeting assistant",

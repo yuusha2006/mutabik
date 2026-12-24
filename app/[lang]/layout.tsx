@@ -7,6 +7,7 @@ import { getQuestions, getSettings, t } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
 import "../tokens.css";
 import "./site.css";
+import "./motion.css";
 
 const display = Familjen_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--display" });
 const text = Instrument_Sans({ subsets: ["latin", "latin-ext"], variable: "--text" });
